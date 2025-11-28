@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Corrected Login/Signup & Video Background</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <style>
+        /* =================================
+        VIDEO BACKGROUND CSS
+        ================================ */
+        #video-background {
+            position: fixed;
+            right: 0;
+            bottom: 0;
+            min-width: 100%;
+            min-height: 100%;
+            width: auto;
+            height: auto;
+            z-index: -100; /* Puts the video behind all other content */
+            background-size: cover;
+        }
+        
+        /* =================================
+        BASE STYLES
+        ================================ */
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            margin: 0;
+            font-size: 17px;
+            background-color: black;
+            color: white; /* Changed to white for visibility over the video */
+        }
+
+        /* Styles for the initial content block to ensure readability over video */
+        #initial-interface {
+            padding: 20px;
+            text-align: center;
+            background-color: rgba(0, 0, 0, 0.5); /* Semi-transparent overlay */
+            width: 90%;
+            max-width: 400px;
+            margin: 50px auto 0 auto; /* Center the interface box */
+            border-radius: 8px;
+        }
+
+        /* Full-width input fields */
+        input[type=text], input[type=password], input[type=email] {
+            width: 100%;
+            padding: 12px 20px;
+            margin: 8px 0;
+            display: inline-block;
+            border: 1px solid #ccc;
+            box-sizing: border-box;
+            color: black; /* Ensure input text is black */
+        }
+
+        /* Set a style for all buttons */
+        button {
+            background-color: 147DB4
+            color: white;
+            padding: 16px 20px;
+            margin: 8px 0;
+            border: none;
+            cursor: pointer;
+            width: 100%;
+            transition: opacity 0.3s;
+        }
+
+        button:hover {
+            opacity: 0.9;
+        }
+
+        /* Extra styles for the cancel button */
+        .cancelbtn {
+            width: auto;
+            padding: 10px 18px;
+            background-color: #f44336;
+        }
+
+        /* Center the image and position the close button */
+        .imgcontainer {
+            text-align: center;
+            margin: 24px 0 12px 0;
+            position: relative;
+        }
+
+        img.avatar {
+            width: 40%;
+            max-width: 150px;
+            border-radius: 50%; /* Using 50% for a round avatar */
+        }
+
+        .container {
+            padding: 16px;
+        }
+
+        span.psw {
+            float: right;
+            padding-top: 16px;
+        }
+
+        /* The Modal (background) */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 10;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            overflow: auto;
+            background-color: rgba(0,0,0,0.7); /* Darker overlay */
+            padding-top: 60px;
+        }
+
+        /* Modal Content/Box */
+        .modal-content {
+            background-color: 0F5D86;
+            color: white; /* Modal text color */
+            margin: 5% auto 15% auto;
+            border: 1px solid #888;
+            width: 90%;
+            max-width: 450px;
+            border-radius: 8px;
+        }
+
+        /* The Close Button (x) */
+        .close {
+            position: absolute;
+            right: 15px;
+            top: 10px;
+            color: #fff;
+            font-size: 35px;
+            font-weight: bold;
+        }
+
+        .close:hover, .close:focus {
+            color: #ccc;
+            cursor: pointer;
+        }
+
+        /* Add Zoom Animation */
+        .animate {
+            -webkit-animation: animatezoom 0.6s;
+            animation: animatezoom 0.6s
+        }
+
+        @-webkit-keyframes animatezoom {
+            from {-webkit-transform: scale(0.7)}
+            to {-webkit-transform: scale(1)}
+        }
+
+        @keyframes animatezoom {
+            from {transform: scale(0.7)}
+            to {transform: scale(1)}
+        }
+
+        /* Responsive Sign Up Buttons */
+        .signup-buttons {
+            display: flex;
+            gap: 10px;
+        }
+        .signup-buttons button {
+            flex: 1;
+            border-radius: 4px !important;
+            margin: 0;
+        }
+
+        @media screen and (max-width: 600px) {
+            span.psw {
+                display: block;
+                float: none;
+            }
+            .cancelbtn {
+                width: 100%;
+            }
+            .signup-buttons {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<video autoplay muted loop id="video-background">
+    <source src="APCASTECH.mp4" type="video/mp4">
+    Your browser does not support the video tag.
+</video>
+
+
+<div id="initial-interface">
+    <h2 style="color:white;">Welcome to Login Form Hehe</h2>
+    <hr>
+    <button id="loginButton" onclick="document.getElementById('loginModal').style.display='block'" style="width:auto;">Login</button>
+    <button onclick="document.getElementById('signupModal').style.display='block'" style="width:auto;">Sign Up</button>
+</div>
+
+
+<div id="loginModal" class="modal">
+    <form class="modal-content animate" id="loginForm" onsubmit="handleLogin(event)" action="C:\Users\Students\Desktop\HAYA_PAGE\D6.html" method="post">
+        <div class="imgcontainer">
+            <span onclick="document.getElementById('loginModal').style.display='none'" class="close" title="Close Login Modal">&times;</span>
+            <img src="lupi.gif" alt="Luffy avatar" class="avatar">
+        </div>
+
+        <div class="container">
+            <label for="uname"><b>Username</b></label>
+            <input type="text" placeholder="Enter Username" name="uname" required>
+
+            <label for="psw"><b>Password</b></label>
+            <input type="password" placeholder="Enter Password" name="psw" required>
+
+            <button type="submit">Login</button>
+            <label>
+                <input type="checkbox" checked="checked" name="remember"> Remember me
+            </label>
+        </div>
+
+        <div class="container" style="background-color:#0A4260"> <button type="button" onclick="document.getElementById('loginModal').style.display='none'" class="cancelbtn">Cancel</button>
+            <span class="psw">Forgot <a href="#" style="color:#ADD8E6;">password?</a></span>
+        </div>
+    </form>
+</div>
+
+<div id="signupModal" class="modal">
+    <form class="modal-content animate" action="/action_page.php" method="post">
+        <span onclick="document.getElementById('signupModal').style.display='none'" class="close" title="Close Sign Up Modal">&times;</span>
+
+        <div class="container">
+            <h2 style="text-align: center;"><b>Sign Up</b></h2>
+            <p style="text-align: left;">Please fill in this form to create an account.</p>
+
+            <label for="email"><b>Email</b></label>
+            <input type="email" placeholder="Enter Email" name="email" required>
+
+            <label for="psw-signup"><b>Password</b></label>
+            <input type="password" placeholder="Enter Password" name="psw-signup" required>
+
+            <label for="psw-repeat"><b>Repeat Password</b></label>
+            <input type="password" placeholder="Repeat Password" name="psw-repeat" required>
+
+            <label>
+                <input type="checkbox" checked="checked" name="remember-signup"> Remember me
+            </label>
+
+            <p>By creating an account you agree to our <a href="#" style="color: dodgerblue;">Terms and Service</a>.</p>
+
+            <div class="signup-buttons">
+                <button type="button" onclick="document.getElementById('signupModal').style.display='none'" class="cancelbtn">Cancel</button>
+                <button type="submit" class="signupbtn">Sign Up</button>
+            </div>
+        </div>
+    </form>
+</div>
+   
+<script>
+    // Get the modals
+    const loginModal = document.getElementById('loginModal');
+    const signupModal = document.getElementById('signupModal');
+
+    // When the user clicks anywhere outside of the modal, close it
+    window.onclick = function(event) {
+        if (event.target == loginModal) {
+            loginModal.style.display = "none";
+        }
+        if (event.target == signupModal) {
+            signupModal.style.display = "none";
+        }
+    }
+
+   
+    }
+</script>
+</body>
+</html>
